@@ -1,0 +1,55 @@
+{
+ "annotator": "Malte",
+ "sample": "8afcbfd2",
+ "saved": "2026-12-02T11:12:30.559Z",
+ "answers": {
+  "s032": {
+   "faithfulness": 5,
+   "coverage": 4
+  },
+  "s049": {
+   "faithfulness": 6,
+   "coverage": 7
+  },
+  "s040": {
+   "faithfulness": 5,
+   "coverage": 5
+  },
+  "s060": {
+   "faithfulness": 5,
+   "coverage": 6
+  },
+  "s045": {
+   "faithfulness": 5,
+   "coverage": 6
+  },
+  "s041": {
+   "faithfulness": 4,
+   "coverage": 3
+  },
+  "s058": {
+   "faithfulness": 5,
+   "coverage": 4
+  },
+  "s050": {
+   "faithfulness": 6,
+   "coverage": 7
+  },
+  "s059": {
+   "faithfulness": 6,
+   "coverage": 7
+  },
+  "s057": {
+   "faithfulness": 7,
+   "coverage": 5
+  },
+  "s055": {
+   "faithfulness": 6,
+   "coverage": 6
+  },
+  "s052": {
+   "faithfulness": 3,
+   "coverage": 4
+  }
+ }
+}
