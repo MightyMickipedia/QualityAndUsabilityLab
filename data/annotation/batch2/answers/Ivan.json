@@ -1,0 +1,55 @@
+{
+ "annotator": "Ivan",
+ "sample": "8afcbfd2",
+ "saved": "2026-12-02T11:28:16.065Z",
+ "answers": {
+  "s036": {
+   "faithfulness": 5,
+   "coverage": 6
+  },
+  "s037": {
+   "faithfulness": 3,
+   "coverage": 4
+  },
+  "s042": {
+   "faithfulness": 6,
+   "coverage": 6
+  },
+  "s046": {
+   "faithfulness": 2,
+   "coverage": 6
+  },
+  "s058": {
+   "faithfulness": 2,
+   "coverage": 5
+  },
+  "s038": {
+   "faithfulness": 1,
+   "coverage": 5
+  },
+  "s040": {
+   "faithfulness": 3,
+   "coverage": 4
+  },
+  "s032": {
+   "faithfulness": 7,
+   "coverage": 2
+  },
+  "s035": {
+   "faithfulness": 1,
+   "coverage": 6
+  },
+  "s049": {
+   "faithfulness": 6,
+   "coverage": 4
+  },
+  "s045": {
+   "faithfulness": 5,
+   "coverage": 7
+  },
+  "s041": {
+   "faithfulness": 4,
+   "coverage": 5
+  }
+ }
+}
