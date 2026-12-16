@@ -159,6 +159,171 @@ function slidePlain(pres, s, d) {
     { x: 0.5, y: 1.68, w: 6.2, h: 3.3, fontFace: s.body, fontSize: 11.5, color: s.text });
 }
 
+// Optional lead statement with left accent bar, used by split and cards slides.
+function addLead(pres, slide, s, text) {
+  const lines = Math.max(1, Math.ceil(text.length / 122));
+  const h = lines > 1 ? 0.48 : 0.30;
+  slide.addShape(pres.shapes.RECTANGLE, { x: 0.5, y: 1.24, w: 0.055, h, fill: { color: s.accent }, line: { type: "none" }, objectName: "Lead bar" });
+  T(slide, text, { x: 0.68, y: 1.21, w: 8.82, h: h + 0.06, fontFace: s.body, fontSize: 11.5, italic: true, color: s.text, valign: "middle" });
+  return 1.24 + h + 0.22;
+}
+
+function addNote(slide, s, note) {
+  if (!note) return;
+  T(slide, note, { x: 0.5, y: 4.80, w: 8.6, h: 0.34, fontFace: s.body, fontSize: 9, italic: true, color: s.muted });
+}
+
+// Two-column split: labeled points on the left, highlighted callout panel on the right.
+function slideSplit(pres, s, d) {
+  const slide = pres.addSlide({ masterName: "CONTENT" });
+  title(slide, s, d.title);
+  const topY = d.lead ? addLead(pres, slide, s, d.lead) : 1.32;
+  const botY = d.note ? 4.68 : 4.96;
+  const leftW = d.leftW || 5.25;
+  const gap = 0.35;
+  const rightX = 0.5 + leftW + gap;
+  const rightW = 9.0 - leftW - gap;
+
+  // Left column: optional heading + labeled blocks
+  let ly = topY;
+  if (d.left.heading) {
+    T(slide, d.left.heading, { x: 0.5, y: ly, w: leftW, h: 0.28, fontFace: s.body, fontSize: 12, bold: true, color: s.accent });
+    ly += 0.34;
+  }
+  const leftRuns = [];
+  d.left.items.forEach((item, i) => {
+    const last = i === d.left.items.length - 1;
+    if (item.heading) {
+      leftRuns.push({ text: item.heading, options: { bold: true, color: s.accent, fontSize: 11.5, breakLine: true, paraSpaceAfter: 2 } });
+    }
+    leftRuns.push({ text: item.text, options: { color: s.text, fontSize: 11, breakLine: !last, paraSpaceAfter: last ? 0 : (d.leftGap || 12) } });
+  });
+  T(slide, leftRuns, { x: 0.5, y: ly, w: leftW, h: botY - ly, fontFace: s.body });
+
+  // Right callout panel
+  const boxH = d.right.h || (botY - topY);
+  slide.addShape(pres.shapes.ROUNDED_RECTANGLE, {
+    x: rightX, y: topY, w: rightW, h: boxH, rectRadius: 0.06,
+    fill: { color: s.cell }, line: { color: s.accent, width: 1 }, objectName: "Callout box",
+  });
+  const pad = 0.22;
+  let ry = topY + 0.18;
+  const innerW = rightW - pad * 2;
+  if (d.right.heading) {
+    T(slide, d.right.heading, { x: rightX + pad, y: ry, w: innerW, h: 0.30, fontFace: s.body, fontSize: 11.5, bold: true, color: s.accent });
+    ry += 0.34;
+  }
+  if (d.right.items) {
+    const rRuns = [];
+    d.right.items.forEach((item, i) => {
+      const last = i === d.right.items.length - 1;
+      if (typeof item === "string") {
+        rRuns.push({ text: item, options: { color: s.text, fontSize: 10.5, breakLine: !last, paraSpaceAfter: last ? 0 : 10 } });
+      } else {
+        rRuns.push({ text: `${item.heading} `, options: { bold: true, color: s.accent, fontSize: 10.5 } });
+        rRuns.push({ text: item.text, options: { color: s.text, fontSize: 10.5, breakLine: !last, paraSpaceAfter: last ? 0 : 10 } });
+      }
+    });
+    T(slide, rRuns, { x: rightX + pad, y: ry, w: innerW, h: topY + boxH - ry - 0.14, fontFace: s.body });
+  }
+  if (d.right.table) {
+    const tbl = d.right.table;
+    const border = { type: "solid", pt: 0.5, color: s.line };
+    const head = tbl.header.map((t, i) => ({
+      text: t,
+      options: { bold: true, color: s.accent, fill: { color: "000000" }, border, align: i === tbl.header.length - 1 ? "right" : "left" },
+    }));
+    const body = tbl.rows.map((r, ri) => {
+      const isTotal = ri === tbl.rows.length - 1 && tbl.highlightLast;
+      return r.map((t, i) => ({
+        text: t,
+        options: {
+          color: isTotal ? s.accent : s.text,
+          bold: isTotal || i === r.length - 1,
+          fill: { color: isTotal ? "0C1A19" : s.cell },
+          border,
+          align: i === r.length - 1 ? "right" : "left",
+        },
+      }));
+    });
+    const rowH = tbl.rowH || 0.30;
+    slide.addTable([head, ...body], {
+      x: rightX + pad, y: ry, w: innerW, colW: tbl.colW,
+      fontSize: 9.5, fontFace: s.body, rowH, margin: [2, 5, 2, 5], valign: "middle", objectName: "Callout table",
+    });
+    ry += rowH * (tbl.rows.length + 1) + 0.24;
+  }
+  if (d.right.footer) {
+    T(slide, d.right.footer, { x: rightX + pad, y: ry, w: innerW, h: Math.max(0.4, topY + boxH - ry - 0.12), fontFace: s.body, fontSize: 10, color: s.muted });
+  }
+  addNote(slide, s, d.note);
+}
+
+// Grid of cards (e.g. 3 side by side, or 2x3).
+function slideCards(pres, s, d) {
+  const slide = pres.addSlide({ masterName: "CONTENT" });
+  title(slide, s, d.title);
+  const topY = d.lead ? addLead(pres, slide, s, d.lead) : 1.32;
+  const botY = d.note ? 4.68 : 4.96;
+  const cols = d.cols || 3;
+  const rows = Math.ceil(d.cards.length / cols);
+  const gapX = 0.24;
+  const gapY = 0.22;
+  const cardW = (9.0 - gapX * (cols - 1)) / cols;
+  const cardH = d.cardH || ((botY - topY - gapY * (rows - 1)) / rows);
+  const fontSize = d.fontSize || (rows > 1 ? 10 : 10.5);
+
+  d.cards.forEach((card, idx) => {
+    const c = idx % cols;
+    const r = Math.floor(idx / cols);
+    const x = 0.5 + c * (cardW + gapX);
+    const y = topY + r * (cardH + gapY);
+    slide.addShape(pres.shapes.ROUNDED_RECTANGLE, {
+      x, y, w: cardW, h: cardH, rectRadius: 0.05,
+      fill: { color: s.cell }, line: { color: s.line, width: 1 }, objectName: `Card ${idx + 1}`,
+    });
+    slide.addShape(pres.shapes.RECTANGLE, {
+      x: x + 0.14, y: y + 0.02, w: cardW - 0.28, h: 0.035,
+      fill: { color: s.accent }, line: { type: "none" }, objectName: `Card bar ${idx + 1}`,
+    });
+    T(slide, card.heading, { x: x + 0.16, y: y + 0.14, w: cardW - 0.32, h: 0.30, fontFace: s.body, fontSize: 11.5, bold: true, color: s.accent });
+    const runs = card.points.map((p, pi) => ({
+      text: p,
+      options: { breakLine: pi < card.points.length - 1, paraSpaceAfter: rows > 1 ? 5 : 8 },
+    }));
+    T(slide, runs, { x: x + 0.16, y: y + 0.46, w: cardW - 0.32, h: cardH - 0.56, fontFace: s.body, fontSize, color: s.text });
+  });
+  addNote(slide, s, d.note);
+}
+
+// Flexible table with custom column widths and no first-column blanking.
+function slideGridTable(pres, s, d) {
+  const slide = pres.addSlide({ masterName: "CONTENT" });
+  title(slide, s, d.title);
+  const border = { type: "solid", pt: 0.5, color: s.line };
+  const head = d.header.map((t) => ({ text: t, options: { bold: true, color: s.accent, fill: { color: "000000" }, border } }));
+  const boldCols = new Set(d.boldCols || [0]);
+  const mutedCols = new Set(d.mutedCols || []);
+  // A cell is a string, { text, color } or an array of { text, color } runs (coloured names).
+  const runs = (t) => Array.isArray(t) ? t.map((r) => ({ text: r.text, options: { color: r.color || s.text, bold: true } })) : t;
+  const body = d.rows.map((r) => r.map((t, i) => ({
+    text: typeof t === "object" && !Array.isArray(t) ? t.text : runs(t),
+    options: {
+      color: typeof t === "object" && !Array.isArray(t) && t.color ? t.color : mutedCols.has(i) ? s.muted : s.text,
+      bold: boldCols.has(i),
+      fill: { color: s.cell },
+      border,
+      fontFace: s.body,
+    },
+  })));
+  slide.addTable([head, ...body], {
+    x: 0.5, y: 1.32, w: 9, colW: d.colW,
+    fontSize: d.fontSize || 10.5, fontFace: s.body,
+    rowH: d.rowH || 0.34, margin: [4, 8, 4, 8], valign: "middle", objectName: "Table",
+  });
+  addNote(slide, s, d.note);
+}
+
 async function build(weekDir, styleKey) {
   const c = require(path.join(weekDir, "content.js"));
   const s = STYLES[styleKey];
@@ -168,7 +333,10 @@ async function build(weekDir, styleKey) {
   pres.subject = `${c.project}, week ${c.week} (${c.date})`;
   pres.theme = { headFontFace: s.head, bodyFontFace: s.body };
   defineLayout(pres, s, c);
-  const types = { done: slideDone, image: slideImage, images: slideImages, table: slideTable, questions: slideQuestions, plain: slidePlain };
+  const types = {
+    done: slideDone, image: slideImage, images: slideImages, table: slideTable, questions: slideQuestions, plain: slidePlain,
+    split: slideSplit, cards: slideCards, gridTable: slideGridTable,
+  };
   for (const d of c.slides) types[d.type](pres, s, d, weekDir);
   const name = path.basename(weekDir);
   const file = path.join(weekDir, `${name}.pptx`);
