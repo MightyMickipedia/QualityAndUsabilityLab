@@ -1,6 +1,6 @@
 # Tasks weeks 5-7 (16.12.2026 - 06.01.2027, with two weeks of holidays)
 
-**Goal until we meet again on 06.01.:** the judges work. Every judge has a key, the pilot ran, and ideally the full RQ1 runs (detailed and simple prompt) are pushed. Data and Statistics prepare their scripts so they can start as soon as the outputs are there.
+**Goal until we meet again on 06.01.:** the judges work. Every judge has a key, the pilot ran, and ideally the full RQ1 runs (detailed and simple prompt) are pushed. Anton (Data) has built the 30 RQ2 pairs. Data and Statistics prepare their scripts so they can start as soon as the outputs are there.
 
 The work comes in waves this time. The judges have more to do now; Data and Statistics more in January. Not everyone has to work every week.
 
@@ -18,7 +18,7 @@ The runner and both prompts are ready: `scripts/judge/` (README there).
 
 | When | What |
 |---|---|
-| 16.-22.12. | Judges: get the key, run the pilot (10 pairs). Mick: rating flow plan in the experiment plan. Data you could use for the pilot RQ2 pairs. |
+| 16.-22.12. | Judges: get the key, run the pilot (10 pairs). Mick: rating flow plan in the experiment plan. Anton (Data): build the 30 RQ2 pairs (`data.md`, section 1). |
 | 23.12.-05.01. | Holidays. But, if you want, the judges can start the full runs (tbh it would be really good to get it done in this window) |
 | 06.01. | Meeting with Neha.  |
 | 06.-13.01. | Full runs done (RQ1, RQ3, RQ2, repeats, ratings). Data merges, Statistics starts the analysis. |
