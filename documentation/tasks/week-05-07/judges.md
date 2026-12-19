@@ -1,4 +1,4 @@
-# Judges: Ivan (Gemma), Mick (Qwen), Malte (Apertus)
+# Judges: Ivan (Gemma), Mick (Qwen), Malte (Bienenelfe)
 
 **Goal:** each of us runs one judge over the same pairs with the same prompts, so the three judges can be compared. Ivan has built the runner and the prompts once for all (`scripts/judge/`, README there). You only change `--judge` and your key.
 
@@ -8,7 +8,7 @@ Your job as a judge runner: run the calls, check that the output is there and us
 
 - [ ] Create your own API key with your TU Berlin account. Step by step with screenshots, in this folder:
   - Ivan and Mick (Gemma, Qwen): Academic Cloud, https://saia.gwdg.de/keys, guide `academic_cloud_key_guide.pdf`.
-  - Malte (Apertus): Blablador, https://token.blablador.fz-juelich.de, guide `blablador_key_guide.pdf`.
+  - Malte (Bienenelfe): Blablador, https://token.blablador.fz-juelich.de, guide `blablador_key_guide.pdf`.
 
   If you get stuck, write Ivan in Discord.
 - [ ] `export LLM_API_KEY="..."` in your shell. Never put the key in a file inside the repo, never paste it in Discord.
@@ -19,7 +19,7 @@ Lab GPU: Neha will send access details. Until then we use Academic Cloud. If the
 ## 2. Pilot (this week)
 
 ```bash
-python scripts/judge/run_judge.py --judge <gemma|qwen|apertus> --prompt detailed --limit 1 --dry_run   # look first
+python scripts/judge/run_judge.py --judge <gemma|qwen|bienenelfe> --prompt detailed --limit 1 --dry_run   # look first
 python scripts/judge/run_judge.py --judge <...> --prompt detailed --limit 10 --pilot                  # 20 calls
 python scripts/judge/run_judge.py --judge <...> --prompt simple --limit 10 --pilot                    # 20 calls
 python scripts/judge/check_run.py data/judge_runs/<judge>/pilot_*.jsonl
@@ -31,7 +31,7 @@ python scripts/judge/check_run.py data/judge_runs/<judge>/pilot_*.jsonl
   - **thinking signs.** Should not appear. If it does, thinking is not switched off for your model.
   - **picked position A.** Should not be near 0% or 100%.
 
-**Why Apertus and not Mistral:** Mistral Large 4 cannot switch thinking off on Academic Cloud (it rejects the setting and uses all 32 tokens for reasoning). Judge 3 is now Apertus 1.5 70B (Swiss AI) on Blablador. Its pilot (10 pairs, both prompts) gave 40/40 valid answers with no thinking. The `apertus` preset keeps Blablador's limit by itself (20 calls a minute, no daily cap).
+**Why Bienenelfe and not Mistral:** Mistral Large 4 cannot switch thinking off on Academic Cloud (it rejects the setting and uses all 32 tokens for reasoning). Judge 3 is now Bienenelfe 1.1 (Aleph Alpha, 75B, German-made) on Blablador. Bienenelfe can switch thinking both off and on, like Gemma and Qwen. We run all judges with thinking off, but this way all three could also be run with thinking on later, if we or Neha want that comparison. Its pilot (10 pairs, both prompts) gave 40/40 valid answers with no thinking. The `bienenelfe` preset keeps Blablador's limit by itself (20 calls a minute, no daily cap).
 
 Don't change the prompts or the presets on your own: then the judges are no longer comparable. Suggest changes in Discord, and Ivan changes them for everyone.
 
@@ -48,7 +48,7 @@ Order of the runs, about 1,700 calls per judge:
 
 - [ ] After each run: `check_run.py` on the file, then commit and push `data/judge_runs/<judge>/`. Only your folder.
 - [ ] Ivan and Mick (Academic Cloud): a key allows 800 calls a day, so a full run takes several days. When the runner stops with "daily limit", it tells you the time; run the same command again after that.
-- [ ] Malte (Blablador): no daily limit, but at most 20 calls a minute. The `apertus` preset waits 3.5 s between calls by itself, so all your runs (about 1,680 calls) take about 1.5-2 hours. Don't lower `--min_interval`: each time you go over the limit, Blablador blocks the model for your key for 1-2 minutes.
+- [ ] Malte (Blablador): no daily limit, but at most 20 calls a minute. The `bienenelfe` preset waits 3.5 s between calls by itself, so all your runs (about 1,680 calls) take about 1.5-2 hours. Don't lower `--min_interval`: each time you go over the limit, Blablador blocks the model for your key for 1-2 minutes.
 - [ ] The pilot files can stay; the analysis ignores them.
 
 ## 4. Mick: the 1-7 rating flow
@@ -56,7 +56,7 @@ Order of the runs, about 1,700 calls per judge:
 From the meeting: the judges also rate single summaries on faithfulness and coverage (1-7), on our 60 rated pairs, and we compare their ratings with ours.
 
 - [ ] Add a short section to `documentation/experiment_plan.md`: what the judge sees, the scale (our annotation scale: definitions and anchors 1/4/7 from `scripts/annotation/page_template.html`), one call per summary or both summaries in one call, and the number of calls. If both summaries are in one call, run both orders, as for A/B.
-- [ ] Build it for Qwen, then Malte and Ivan run it for Apertus and Gemma.
+- [ ] Build it for Qwen, then Malte and Ivan run it for Bienenelfe and Gemma.
 - [ ] Please reuse `scripts/judge/common.py` (`chat`, `RateLimiter`, `judge_config`, `thinking_leak`, `append_jsonl`), so the calls are logged the same way. `--subset annotated` in `run_judge.py` shows how to pick the 60 pairs. Output: `data/judge_runs/<judge>/ratings_rep1.jsonl`.
 - [ ] For the comparison with our ratings: `data/annotation/ratings.csv` has our scores; `injection_id` in the pair file matches `output_id` there.
 

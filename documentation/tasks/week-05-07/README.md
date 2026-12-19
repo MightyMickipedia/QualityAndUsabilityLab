@@ -8,7 +8,7 @@ The work comes in waves this time. The judges have more to do now; Data and Stat
 |---|---|---|---|
 | Judge 1 (Gemma), runner and prompts | Ivan | Academic Cloud | `judges.md` |
 | Judge 2 (Qwen) and the 1-7 rating flow | Mick | Academic Cloud (`academic_cloud_key_guide.pdf`) | `judges.md` |
-| Judge 3 (Apertus) | Malte | Blablador (`blablador_key_guide.pdf`) | `judges.md` |
+| Judge 3 (Bienenelfe) | Malte | Blablador (`blablador_key_guide.pdf`) | `judges.md` |
 | Data | Anton | OpenRouter, for 9 calls | `data.md` |
 | Statistics | Giuseppe | no | `statistics.md` (optional) |
 

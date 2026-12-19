@@ -24,7 +24,7 @@ Stopping is safe: run the same command again and it continues where it stopped.
     # RQ2, once the Data person has built the file
     python scripts/judge/run_judge.py --judge gemma --prompt detailed --pairs data/judge/pairs_rq2.jsonl
 
---judge picks a preset from common.py (gemma, qwen, apertus). LLM_MODEL / LLM_BASE_URL override it,
+--judge picks a preset from common.py (gemma, qwen, bienenelfe). LLM_MODEL / LLM_BASE_URL override it,
 e.g. for the lab GPU.
 """
 import argparse

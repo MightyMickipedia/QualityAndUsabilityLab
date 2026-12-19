@@ -89,13 +89,13 @@ We use free academic services with open-weight models, and we choose the judges 
 | Service | Access | Limits | Open models (examples) |
 |---|---|---|---|
 | GWDG Academic Cloud (SAIA) | key per student, OpenAI-compatible API | 800 requests a day, 400 an hour, 10 per 10 seconds | Gemma 4 31B, Qwen 3.8 27B, Mistral Large 4, DeepSeek V4.1 Flash, GLM 5.3, Llama 3.1 8B |
-| Blablador (Jülich Supercomputing Centre) | key per student, OpenAI-compatible API | 20 requests a minute per model (more for some models), no daily cap | Apertus 1.5 70B, Bienenelfe 1.1, GPT-OSS 120B, DeepSeek V4.1 Flash |
+| Blablador (Jülich Supercomputing Centre) | key per student, OpenAI-compatible API | 20 requests a minute per model (more for some models), no daily cap | Bienenelfe 1.1, Apertus 1.5 70B, GPT-OSS 120B, DeepSeek V4.1 Flash |
 
 We use both with thinking switched off and temperature 0. This is a choice, not something the services force: without thinking, each call returns one letter, so runs are fast and reruns are more stable. The price is that our results hold for judges answering without thinking; with thinking on, some judges might catch more errors.
 
 **Suggestion:** three judges from different model families, for example Gemma 4 31B, Qwen 3.8 27B and Mistral Large 4 (all on Academic Cloud). Ivan turns our existing injection runner (`scripts/injection/run.py`, any OpenAI-compatible API) into a judge runner and writes the two prompts, once for all judges. So every judge runs the same way and the results are comparable. Not used: Nemotron and GPT-6 Luna (they made the errors), and no commercial models.
 
-**Changed on 19.12.:** Judge 3 is Apertus 1.5 70B (Swiss AI) on Blablador instead of Mistral Large 4. Mistral cannot switch thinking off on Academic Cloud. Apertus gave 40/40 valid one-letter answers in the pilot.
+**Changed on 19.12.:** Judge 3 is Bienenelfe 1.1 (Aleph Alpha, 75B, German-made) on Blablador instead of Mistral Large 4. Mistral cannot switch thinking off on Academic Cloud. Bienenelfe can switch thinking both off and on, like Gemma and Qwen. We run all judges with thinking off, but this way all three could also be run with thinking on later, if we or Neha want that comparison. Bienenelfe gave 40/40 valid one-letter answers in the pilot. (Apertus 1.5 70B also worked with thinking off, but has no thinking mode at all.)
 
 **Calls** (3 judges, both orders):
 
@@ -116,7 +116,7 @@ Roles are suggestions. Ivan takes Judge 1; the other names get assigned at the m
 |---|---|---|
 | Judge 1 (Gemma): Ivan | yes | turns the injection runner into a judge runner and writes the two prompts, for all judges; runs Gemma; what Gemma misses |
 | Judge 2 (Qwen) | yes | runs Qwen; what Qwen misses |
-| Judge 3 (Apertus, on Blablador) | yes | runs Apertus; what Apertus misses; agreement between the three judges |
+| Judge 3 (Bienenelfe, on Blablador) | yes | runs Bienenelfe; what Bienenelfe misses; agreement between the three judges |
 | Data | no | cleans the pairs, builds the 30 RQ2 pairs (one read-through), length control |
 | Statistics | no | analysis script: scores, confidence intervals, tests, charts for all judges; comparison with our 60 ratings |
 

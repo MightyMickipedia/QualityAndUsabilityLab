@@ -2,7 +2,7 @@
 
 Sorry for the confusion about this in the meeting. Here is what I would like you to do.
 
-**You need an OpenRouter key again**, the same as for the injections in November. You use it only for the 9 new deletions in task 1 (9 calls, plus a few if one has to be redone). Use a free model that is not one of our judges (Gemma, Qwen, Apertus), for example `nvidia/nemotron-3.5-super-vl:free` as before. The key stays in your shell (`export LLM_API_KEY=...`), never in the repo.
+**You need an OpenRouter key again**, the same as for the injections in November. You use it only for the 9 new deletions in task 1 (9 calls, plus a few if one has to be redone). Use a free model that is not one of our judges (Gemma, Qwen, Bienenelfe), for example `nvidia/nemotron-3.5-super-vl:free` as before. The key stays in your shell (`export LLM_API_KEY=...`), never in the repo.
 
 Now: the RQ2 pairs (section 1). Sections 2 and 3 are for January, after the judges have pushed their full runs.
 

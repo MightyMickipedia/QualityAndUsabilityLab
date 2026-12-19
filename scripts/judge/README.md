@@ -19,7 +19,7 @@ Only the Python standard library is needed.
 
 1. Get your own API key, with your TU Berlin account. Which service depends on your judge:
    - **Ivan and Mick (Gemma, Qwen): Academic Cloud.** Create it at https://saia.gwdg.de/keys (login: Föderierte Anmeldung, then TU Berlin). Step by step with screenshots: `documentation/tasks/week-05-07/academic_cloud_key_guide.pdf`. Their docs: [SAIA overview](https://docs.ai.gwdg.de/en/services/saia/index.html), [chat API](https://docs.ai.gwdg.de/en/services/saia/technical/api/chat/). A free key allows 10 requests per 10 seconds, 400 per hour and 800 per day.
-   - **Malte (Apertus): Blablador.** Create it at https://token.blablador.fz-juelich.de (login: MyAccessID, then TU Berlin). Step by step with screenshots: `documentation/tasks/week-05-07/blablador_key_guide.pdf`. Their docs: [API access](https://sdlaml.pages.jsc.fz-juelich.de/ai/guides/blablador_api_access/), [rate limits](https://sdlaml.pages.jsc.fz-juelich.de/ai/guides/blablador_rate_limits). A key allows 20 requests a minute per model, with no daily cap. The token is shown only once, so copy it right away.
+   - **Malte (Bienenelfe): Blablador.** Create it at https://token.blablador.fz-juelich.de (login: MyAccessID, then TU Berlin). Step by step with screenshots: `documentation/tasks/week-05-07/blablador_key_guide.pdf`. Their docs: [API access](https://sdlaml.pages.jsc.fz-juelich.de/ai/guides/blablador_api_access/), [rate limits](https://sdlaml.pages.jsc.fz-juelich.de/ai/guides/blablador_rate_limits). A key allows 20 requests a minute per model, with no daily cap. The token is shown only once, so copy it right away.
 
    If the website is confusing, ask Ivan.
 2. Put the key in your shell, never in a file in the repo:
@@ -40,9 +40,9 @@ Only the Python standard library is needed.
 |---|---|---|---|
 | `gemma` | `gemma-4-31b-it` | Academic Cloud | Ivan |
 | `qwen` | `qwen3.8-27b` | Academic Cloud | Mick |
-| `apertus` | `alias-apertus` (Apertus 1.5 70B) | Blablador | Malte |
+| `bienenelfe` | `alias-bienenelfe-1.1` (Bienenelfe 1.1) | Blablador | Malte |
 
-All send `temperature 0`, `max_tokens 32` and `chat_template_kwargs: {"enable_thinking": false}`. Each preset also knows its service and rate limit, so `--judge` is all you set; for Blablador no extra settings are needed. `LLM_BASE_URL` and `LLM_MODEL` override the preset, only for another endpoint (e.g. the lab GPU). The `mistral` preset is still in `common.py` but not used: Mistral Large 4 cannot switch thinking off on Academic Cloud.
+All send `temperature 0`, `max_tokens 32` and `chat_template_kwargs: {"enable_thinking": false}`. Each preset also knows its service and rate limit, so `--judge` is all you set; for Blablador no extra settings are needed. `LLM_BASE_URL` and `LLM_MODEL` override the preset, only for another endpoint (e.g. the lab GPU). All three judges can switch thinking both off and on, which is why Judge 3 is Bienenelfe. The `mistral` and `apertus` presets are still in `common.py` but not used: Mistral Large 4 cannot switch thinking off on Academic Cloud, and Apertus has no thinking mode.
 
 ## Running
 
@@ -71,7 +71,7 @@ You can stop a run at any time (Ctrl+C, closed laptop, daily limit). Run the sam
 
 The runner waits between calls by itself: about 1 call per 1.5 s and at most 8 in 10 s, at most 380 per hour and 790 per day for your key. It remembers your past calls (in `~/.cache/qu_judge/`, outside the repo), so starting a second run right after the first still stays under the limits. When the day is used up it stops and says when to run again. A full detailed + simple run (1,480 calls) takes two days.
 
-On Blablador (`--judge apertus`) the limit is different: 20 calls a minute per model and no daily cap. The preset sets this by itself (one call every 3.5 s, no hourly or daily stop), so all runs for one judge take about 1.5-2 hours.
+On Blablador (`--judge bienenelfe`) the limit is different: 20 calls a minute per model and no daily cap. The preset sets this by itself (one call every 3.5 s, no hourly or daily stop), so all runs for one judge take about 1.5-2 hours.
 
 ## What is saved
 

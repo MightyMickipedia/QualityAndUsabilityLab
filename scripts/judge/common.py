@@ -34,7 +34,8 @@ PRESETS = {
     # Mistral Large 4 may not allow thinking to be switched off. The pilot shows it (thinking_leak).
     "mistral": {"model": "mistral-large-4-1t-a52b", "base_url": ACADEMIC_CLOUD,
                 "body": {"chat_template_kwargs": {"enable_thinking": False}}},
-    # Candidates for judge 3 on Blablador. Limit there: 20 calls a minute per model, no daily cap.
+    # Blablador. Limit there: 20 calls a minute per model, no daily cap. Judge 3 is bienenelfe (thinking can be
+    # switched off and on). apertus is not used: it has no thinking mode.
     "apertus": {"model": "alias-apertus", "base_url": BLABLADOR, "limits": BLABLADOR_LIMITS,
                 "body": {"chat_template_kwargs": {"enable_thinking": False}}},
     "bienenelfe": {"model": "alias-bienenelfe-1.1", "base_url": BLABLADOR, "limits": BLABLADOR_LIMITS,
@@ -102,9 +103,25 @@ def judge_config(preset: str | None) -> dict:
     cfg = dict(PRESETS.get(preset, {"model": "", "base_url": ACADEMIC_CLOUD, "body": {}}))
     cfg["model"] = os.environ.get("LLM_MODEL") or cfg["model"]
     cfg["base_url"] = os.environ.get("LLM_BASE_URL") or cfg["base_url"]
-    cfg["api_key"] = os.environ.get("LLM_API_KEY", "")
+    cfg["api_key"] = os.environ.get("LLM_API_KEY", "") or _key_from_file(cfg["base_url"])
     cfg["preset"] = preset or "custom"
     return cfg
+
+
+# Optional: keys kept in files outside the repo, so you don't have to export them every time.
+# Used only when LLM_API_KEY is not set. Folder: $QU_KEYS_DIR, default ~/.config/qu-keys (chmod 700, files 600).
+KEY_FILES = {ACADEMIC_CLOUD: "academic_cloud.key", BLABLADOR: "blablador.key"}
+
+
+def _key_from_file(base_url: str) -> str:
+    name = KEY_FILES.get(base_url.rstrip("/"))
+    if not name:
+        return ""
+    path = Path(os.environ.get("QU_KEYS_DIR", Path.home() / ".config" / "qu-keys")) / name
+    try:
+        return path.read_text().strip()
+    except OSError:
+        return ""
 
 
 class FatalAPIError(Exception):
