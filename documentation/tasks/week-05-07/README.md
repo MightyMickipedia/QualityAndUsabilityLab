@@ -1,6 +1,6 @@
 # Tasks weeks 5-7 (16.12.2026 - 06.01.2027, with two weeks of holidays)
 
-**Goal until we meet again on 06.01.:** the judges work. Every judge has a key, the pilot ran, and ideally the full RQ1 runs (detailed and simple prompt) are pushed. Anton (Data) has built the 30 RQ2 pairs. Data and Statistics prepare their scripts so they can start as soon as the outputs are there.
+**Goal until we meet again on 06.01.:** the judges work. Every judge has a key, the pilot ran, and ideally the full RQ1 runs (detailed and simple prompt) are pushed. Anton (Data) has built the 30 RQ2 pairs. Optional: if he wants, Giuseppe (Statistics) can already start the analysis script on fake data (`statistics.md`).
 
 The work comes in waves this time. The judges have more to do now; Data and Statistics more in January. Not everyone has to work every week.
 
