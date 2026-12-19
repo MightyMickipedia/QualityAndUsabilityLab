@@ -31,7 +31,7 @@ python scripts/judge/check_run.py data/judge_runs/<judge>/pilot_*.jsonl
 
 **Why Bienenelfe and not Mistral:** Mistral Large 4 cannot switch thinking off on Academic Cloud (it rejects the setting and uses all 32 tokens for reasoning). Judge 3 is now Bienenelfe 1.1 (Aleph Alpha, 75B, German-made) on Blablador. Bienenelfe can switch thinking both off and on, like Gemma and Qwen. We run all judges with thinking off, but this way all three could also be run with thinking on later, if we or Neha want that comparison. Its pilot (10 pairs, both prompts) gave 40/40 valid answers with no thinking. The `bienenelfe` preset keeps Blablador's limit by itself (20 calls a minute, no daily cap).
 
-Don't change the prompts or the presets on your own: then the judges are no longer comparable. Suggest changes in Discord, and Ivan changes them for everyone.
+Please don't change the prompts or the presets on your own: then the judges are no longer comparable. Suggest changes in Discord.
 
 ## 3. Full runs (holidays or from 06.01.)
 
