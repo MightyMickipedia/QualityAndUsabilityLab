@@ -20,8 +20,6 @@ Only the Python standard library is needed.
 1. Get your own API key, with your TU Berlin account. Which service depends on your judge:
    - **Ivan and Mick (Gemma, Qwen): Academic Cloud.** Create it at https://saia.gwdg.de/keys (login: Föderierte Anmeldung, then TU Berlin). Step by step with screenshots: `documentation/tasks/week-05-07/academic_cloud_key_guide.pdf`. Their docs: [SAIA overview](https://docs.ai.gwdg.de/en/services/saia/index.html), [chat API](https://docs.ai.gwdg.de/en/services/saia/technical/api/chat/). A free key allows 10 requests per 10 seconds, 400 per hour and 800 per day.
    - **Malte (Bienenelfe): Blablador.** Create it at https://token.blablador.fz-juelich.de (login: MyAccessID, then TU Berlin). Step by step with screenshots: `documentation/tasks/week-05-07/blablador_key_guide.pdf`. Their docs: [API access](https://sdlaml.pages.jsc.fz-juelich.de/ai/guides/blablador_api_access/), [rate limits](https://sdlaml.pages.jsc.fz-juelich.de/ai/guides/blablador_rate_limits). A key allows 20 requests a minute per model, with no daily cap. The token is shown only once, so copy it right away.
-
-   If the website is confusing, ask Ivan.
 2. Put the key in your shell, never in a file in the repo:
    ```bash
    export LLM_API_KEY="..."

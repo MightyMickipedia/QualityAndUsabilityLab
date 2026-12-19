@@ -9,8 +9,6 @@ Your job as a judge runner: run the calls, check that the output is there and us
 - [ ] Create your own API key with your TU Berlin account. Step by step with screenshots, in this folder:
   - Ivan and Mick (Gemma, Qwen): Academic Cloud, https://saia.gwdg.de/keys, guide `academic_cloud_key_guide.pdf`.
   - Malte (Bienenelfe): Blablador, https://token.blablador.fz-juelich.de, guide `blablador_key_guide.pdf`.
-
-  If you get stuck, write Ivan in Discord.
 - [ ] `export LLM_API_KEY="..."` in your shell. Never put the key in a file inside the repo, never paste it in Discord.
 - [ ] Check that your model is listed: step 7 of your key guide (Academic Cloud and Blablador have different addresses).
 
@@ -27,7 +25,7 @@ python scripts/judge/check_run.py data/judge_runs/<judge>/pilot_*.jsonl
 
 - [ ] Post the `check_run.py` output in Discord.
 - [ ] Look at these three lines:
-  - **valid answers.** Should be close to 100%. If many answers are like `**A**` or a sentence, tell Ivan; then we change the prompt before the full run, for all judges at once.
+  - **valid answers.** Should be close to 100%.
   - **thinking signs.** Should not appear. If it does, thinking is not switched off for your model.
   - **picked position A.** Should not be near 0% or 100%.
 
