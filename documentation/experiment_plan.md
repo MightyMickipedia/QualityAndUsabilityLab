@@ -40,11 +40,11 @@ How often does the judge prefer the original for each error type? Does that rate
 
 When one version of a summary contains a factual error and the other version is missing a sentence, which one do LLM judges prefer?
 
-- **Pairs:** 30 new ones, no extra annotation needed. Base: summaries that annotators rated 7 on both faithfulness and coverage (39 in `perfect_faithfulness_v2.jsonl` ∩ `perfect_coverage_v2.jsonl`; 25 of them already have a faithfulness error injected).
-- **How we build them:** we already have the version with the factual error. A script makes a second version of the same summary with one sentence removed. The judge then compares these two versions with each other; the original summary is not shown. One of us reads the 30 pairs once to make sure the deletion left a proper summary. No ratings.
+- **Pairs:** 30, no extra annotation needed. Each pair is two versions of the same original summary: one with a factual error, one with a sentence deleted. The judge compares these two; the original summary is not shown.
+- **How we build them (changed after 16.12.):** first we use what we already have. 9 summaries have both a factual-error injection and a `delete_sentence` injection, which gives 21 usable pairs from 8 articles. For the other 9, the injection model deletes one sentence (same coverage prompt as before, via OpenRouter, written to `data/judge/` so the RQ1 pairs stay unchanged) from summaries that already have a factual-error injection and were rated 7 on coverage, each from a new article. One of us reads the 9 new versions once: one sentence gone, not the one with the factual error, still a proper summary. No ratings. Details: `tasks/week-05-07/data.md`.
 - **Run:** simple and detailed prompt, both orders.
 - **Report:** share of pairs where the judge prefers the version that is complete but wrong.
-- **Note:** the detailed prompt says that faithfulness matters. With it we also measure whether the judge follows that instruction; with the simple prompt we see what it prefers on its own.
+- **Note:** the detailed prompt explains both criteria and calls them equally important, so it does not tell the judge which error is worse. With the simple prompt we see what the judge prefers on its own.
 
 ### RQ3: prompt design
 
@@ -89,11 +89,13 @@ We use free academic services with open-weight models, and we choose the judges 
 | Service | Access | Limits | Open models (examples) |
 |---|---|---|---|
 | GWDG Academic Cloud (SAIA) | key per student, OpenAI-compatible API | 800 requests a day, 400 an hour, 10 per 10 seconds | Gemma 4 31B, Qwen 3.8 27B, Mistral Large 4, DeepSeek V4.1 Flash, GLM 5.3, Llama 3.1 8B |
-| Blablador (Jülich Supercomputing Centre) | key per student, OpenAI-compatible API | 60 requests a minute | GPT-OSS 120B, DeepSeek V4.1 Flash |
+| Blablador (Jülich Supercomputing Centre) | key per student, OpenAI-compatible API | 20 requests a minute per model (more for some models), no daily cap | Apertus 1.5 70B, Bienenelfe 1.1, GPT-OSS 120B, DeepSeek V4.1 Flash |
 
 We use both with thinking switched off and temperature 0. This is a choice, not something the services force: without thinking, each call returns one letter, so runs are fast and reruns are more stable. The price is that our results hold for judges answering without thinking; with thinking on, some judges might catch more errors.
 
 **Suggestion:** three judges from different model families, for example Gemma 4 31B, Qwen 3.8 27B and Mistral Large 4 (all on Academic Cloud). Ivan turns our existing injection runner (`scripts/injection/run.py`, any OpenAI-compatible API) into a judge runner and writes the two prompts, once for all judges. So every judge runs the same way and the results are comparable. Not used: Nemotron and GPT-6 Luna (they made the errors), and no commercial models.
+
+**Changed on 19.12.:** Judge 3 is Apertus 1.5 70B (Swiss AI) on Blablador instead of Mistral Large 4. Mistral cannot switch thinking off on Academic Cloud. Apertus gave 40/40 valid one-letter answers in the pilot.
 
 **Calls** (3 judges, both orders):
 
@@ -114,9 +116,9 @@ Roles are suggestions. Ivan takes Judge 1; the other names get assigned at the m
 |---|---|---|
 | Judge 1 (Gemma): Ivan | yes | turns the injection runner into a judge runner and writes the two prompts, for all judges; runs Gemma; what Gemma misses |
 | Judge 2 (Qwen) | yes | runs Qwen; what Qwen misses |
-| Judge 3 (Mistral) | yes | runs Mistral; what Mistral misses; agreement between the three judges |
-| Data | no | cleans the pairs, builds the 30 RQ2 pairs (one read-through), length control, comparison with our 60 ratings |
-| Statistics | no | analysis script: scores, confidence intervals, tests, charts for all judges |
+| Judge 3 (Apertus, on Blablador) | yes | runs Apertus; what Apertus misses; agreement between the three judges |
+| Data | no | cleans the pairs, builds the 30 RQ2 pairs (one read-through), length control |
+| Statistics | no | analysis script: scores, confidence intervals, tests, charts for all judges; comparison with our 60 ratings |
 
 Ivan sets up the runner once for everyone, so the runs are the same for all judges and each runner only changes the model name and the key. On the slides, each role has its own colour, and the schedule uses the same colours.
 
