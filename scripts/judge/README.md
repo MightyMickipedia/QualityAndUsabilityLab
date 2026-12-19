@@ -66,6 +66,8 @@ You can stop a run at any time (Ctrl+C, closed laptop, daily limit). Run the sam
 
 The runner waits between calls by itself: about 1 call per 1.5 s and at most 8 in 10 s, at most 380 per hour and 790 per day for your key. It remembers your past calls (in `~/.cache/qu_judge/`, outside the repo), so starting a second run right after the first still stays under the limits. When the day is used up it stops and says when to run again. A full detailed + simple run (1,480 calls) takes two days.
 
+On Blablador (`--judge apertus`) the limit is different: 20 calls a minute per model and no daily cap. The preset sets this by itself (one call every 3.5 s, no hourly or daily stop), so all runs for one judge take about 1.5-2 hours.
+
 ## What is saved
 
 One line per call in `data/judge_runs/<judge>/<experiment>_<prompt>_rep<n>.jsonl`, for example:

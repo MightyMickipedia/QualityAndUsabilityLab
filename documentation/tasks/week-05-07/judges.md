@@ -47,7 +47,8 @@ Order of the runs, about 1,700 calls per judge:
 | RQ2 (when `pairs_rq2.jsonl` exists) | `--pairs data/judge/pairs_rq2.jsonl`, both prompts | 120 |
 
 - [ ] After each run: `check_run.py` on the file, then commit and push `data/judge_runs/<judge>/`. Only your folder.
-- [ ] A key allows 800 calls a day. When the runner stops with "daily limit", it tells you the time; run the same command again after that.
+- [ ] Ivan and Mick (Academic Cloud): a key allows 800 calls a day, so a full run takes several days. When the runner stops with "daily limit", it tells you the time; run the same command again after that.
+- [ ] Malte (Blablador): no daily limit, but at most 20 calls a minute. The `apertus` preset waits 3.5 s between calls by itself, so all your runs (about 1,680 calls) take about 1.5-2 hours. Don't lower `--min_interval`: each time you go over the limit, Blablador blocks the model for your key for 1-2 minutes.
 - [ ] The pilot files can stay; the analysis ignores them.
 
 ## 4. Mick: the 1-7 rating flow
