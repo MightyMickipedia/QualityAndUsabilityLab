@@ -60,8 +60,4 @@ From the meeting: the judges also rate single summaries on faithfulness and cove
 - [ ] Please reuse `scripts/judge/common.py` (`chat`, `RateLimiter`, `judge_config`, `thinking_leak`, `append_jsonl`), so the calls are logged the same way. `--subset annotated` in `run_judge.py` shows how to pick the 60 pairs. Output: `data/judge_runs/<judge>/ratings_rep1.jsonl`.
 - [ ] For the comparison with our ratings: `data/annotation/ratings.csv` has our scores; `injection_id` in the pair file matches `output_id` there.
 
-Ask Ivan if something in `common.py` is in the way. We can also build it together.
 
-## 5. Later (13.-20.01.)
-
-Each of us looks at their own judge: which error types it misses, examples of wrong answers, whether the order or the length seems to matter. Statistics brings the numbers together.
